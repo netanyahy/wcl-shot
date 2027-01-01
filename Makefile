@@ -8,7 +8,12 @@ install: wcl-shot
 	install -Dm755 wcl-shot $(DESTDIR)$(PREFIX)/bin/wcl-shot
 	install -Dm644 LICENSE $(DESTDIR)$(PREFIX)/share/doc/wcl-shot/LICENSE
 	install -Dm644 wcl-shot.rasi $(DESTDIR)$(SYSCONFDIR)/skel/.config/rofi/wcl-shot.rasi
-test: wcl-shot
-	python3 test.py
+.PHONY: test-print
+test-shot: tests.cpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 -Wall -Wextra -Wpedantic $< $(LDFLAGS) -o $@ -lXtst -lX11
+test: wcl-shot test-shot
+	./test-shot
+test-print: wcl-shot test-shot
+	./test-shot print
 clean:
-	$(RM) wcl-shot
+	$(RM) wcl-shot test-shot

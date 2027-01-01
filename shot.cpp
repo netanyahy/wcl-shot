@@ -183,7 +183,7 @@ struct Temp {
 int main(int argc,char** argv) try {
     auto start=Clock::now();
     string mode=argc>1?argv[1]:"menu";
-    if(mode=="--version"){puts("wcl-shot 2.0");return 0;}
+    if(mode=="--version"){puts("wcl-shot 2.0.1");return 0;}
     if(mode!="area"&&mode!="pretty"&&mode!="full"&&mode!="window"&&mode!="delay"&&mode!="menu"){
         fprintf(stderr,"Usage: wcl-shot [menu|area|pretty|full|window|delay]\n");return 1;
     }
